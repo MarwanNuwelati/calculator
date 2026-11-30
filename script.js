@@ -90,15 +90,16 @@ ReadAction.forEach((button) => {
     }
     else if(value==="delete")
     {
-        NumArray=[];
-        oprArrray=[];
-        currentRes.textContent=0;
-        lastAns.textContent = "";
-        ans=0;
+      if (isNaN(Number(currentRes.textContent))) return;
+      currentRes.textContent = currentRes.textContent.slice(0, -1) || "0";
     }
     else{
-        if (isNaN(Number(currentRes.textContent))) return;
-        currentRes.textContent = currentRes.textContent.slice(0, -1) || "0";
+        
+      NumArray=[];
+      oprArrray=[];
+      currentRes.textContent=0;
+      lastAns.textContent = "";
+      ans=0;
     }
   });
 });
